@@ -8,17 +8,15 @@ use Adventofcode\Day6\View\day\SixChallengeTwo\Enum\Direction;
 use Adventofcode\Day6\View\day\SixChallengeTwo\Utils\Grid;
 use Adventofcode\Day6\View\day\SixChallengeTwo\Utils\Player;
 
-$file = __DIR__ . '/example.txt';
+$file = __DIR__.'/example.txt';
 
 $grids = [];
 $player = null;
 
-
 /**
  * Check if the next player can move based on the grid and player position.
- * @param Player $player
+ *
  * @param (Grid|Player)[][] $grid
- * @return bool
  */
 function nextPlayerCanMove(Player $player, array $grid): bool
 {
@@ -48,9 +46,8 @@ function nextPlayerCanMove(Player $player, array $grid): bool
     return is_a($grid[$y][$x], Grid::class) && $grid[$y][$x]->obstacle; // Return true if the next cell is not an obstacle
 }
 
-
 if (!file_exists($file)) {
-    die("File not found: $file");
+    exit("File not found: {$file}");
 }
 
 foreach (file($file) as $line) {
@@ -58,12 +55,12 @@ foreach (file($file) as $line) {
 }
 
 // Initialize the grid with obstacles and player
-for ($y = 0; $y < count($grids); $y++) {
-    for ($x = 0; $x < count($grids[$y]); $x++) {
-        if ($grids[$y][$x] === '#') {
+for ($y = 0; $y < count($grids); ++$y) {
+    for ($x = 0; $x < count($grids[$y]); ++$x) {
+        if ('#' === $grids[$y][$x]) {
             // Initialize obstacle grid cell
             $grids[$y][$x] = new Grid($x, $y, true);
-        } elseif ($grids[$y][$x] === '^') {
+        } elseif ('^' === $grids[$y][$x]) {
             // Initialize player at the first position with a direction
             $player = new Player($x, $y, Direction::UP);
             $grids[$y][$x] = new Grid($x, $y, visaed: true);
@@ -74,27 +71,25 @@ for ($y = 0; $y < count($grids); $y++) {
     }
 }
 
-
-
 while (true) {
     // Game logic would go here, such as moving the player or checking for collisions
     // For now, we will just break the loop to avoid an infinite loop
 
-    if ($player === null) {
+    if (null === $player) {
         print_r("Player not found. Game Over!\n");
         break;
     }
     [
         $x,
-        $y
+        $y,
     ] = [$player->x, $player->y];
 
     // Check if player is out of bounds
     if ($x <= 0 || $x >= count($grids[0]) - 1 || $y <= 0 || $y >= count($grids) - 1) {
-        print_r("Player is out of bounds at (x: $x, y: $y). Game Over!\n");
+        print_r("Player is out of bounds at (x: {$x}, y: {$y}). Game Over!\n");
         break;
     }
-    
+
     if (nextPlayerCanMove($player, $grids)) {
         $player->nextDirection();
     }
@@ -104,19 +99,16 @@ while (true) {
     if ($currentGrid) {
         $currentGrid->visaed = true; // Mark the current grid as visited
     } else {
-        print_r("Current grid is null at ($x, $y). Game Over!\n");
+        print_r("Current grid is null at ({$x}, {$y}). Game Over!\n");
         break;
     }
 }
 
-
-
-
 // echo "<h1>Day Six</h1>";
 
-echo "<h2>Player History</h2>";
-$movesMade = array_reduce($grids, fn($current, $row) => $current + array_reduce($row, fn($count, $grid) => $count + ($grid->visaed ? 1 : 0), 0), 0);
-echo "<p>Moves made: $movesMade</p>";
+echo '<h2>Player History</h2>';
+$movesMade = array_reduce($grids, fn ($current, $row) => $current + array_reduce($row, fn ($count, $grid) => $count + ($grid->visaed ? 1 : 0), 0), 0);
+echo "<p>Moves made: {$movesMade}</p>";
 
 // Render the grid
 foreach ($grids as $row) {
@@ -130,5 +122,5 @@ foreach ($grids as $row) {
             echo "<div class='col'></div>";
         }
     }
-    echo "</div>";
+    echo '</div>';
 }

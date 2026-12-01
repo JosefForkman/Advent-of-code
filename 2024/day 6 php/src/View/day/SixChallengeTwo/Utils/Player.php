@@ -7,11 +7,10 @@ use Adventofcode\Day6\View\day\SixChallengeTwo\Enum\Direction;
 class Player extends Cord
 {
     public function __construct(
-        public int       $x,
-        public int       $y,
-        public Direction $direction = Direction::UP
-    )
-    {
+        public int $x,
+        public int $y,
+        public Direction $direction = Direction::UP,
+    ) {
         parent::__construct($x, $y);
     }
 

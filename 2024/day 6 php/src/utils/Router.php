@@ -4,24 +4,19 @@ declare(strict_types=1);
 
 namespace Adventofcode\Day6\utils;
 
-
-
 use JetBrains\PhpStorm\NoReturn;
 
 class Router
 {
     public string $baseURL;
 
-    function __construct(string $baseURL)
+    public function __construct(string $baseURL)
     {
         $this->baseURL = $baseURL;
     }
 
     /**
-     * Get the Request Method
-     * @param string $path
-     * @param callable $callback
-     * @return void
+     * Get the Request Method.
      */
     public function Get(string $path, callable $callback): void
     {
@@ -39,40 +34,36 @@ class Router
     }
 
     /**
-     * Render a View
-     * @param string $path
-     * @return void
+     * Render a View.
      */
     public static function View(string $path): void
     {
         // check if it is a file or a directory
-        $filePath = dirname(__DIR__) . "/" . "View" . "/" . $path;
+        $filePath = dirname(__DIR__).'/View/'.$path;
         if (is_dir($filePath)) {
-            $filePath .= "/index.php";
+            $filePath .= '/index.php';
         } else {
-            $filePath .= ".php";
+            $filePath .= '.php';
         }
         require_once $filePath;
     }
 
-
     /**
-     * Get the Query Params
-     * @param string $path
+     * Get the Query Params.
+     *
      * @return Query[]
      */
     public function GetQueryParams(string $path): array
     {
         $params = [];
-        $paths = explode("/", $path);
-        $baseURL = array_filter(explode("/", $this->baseURL), fn($value) => !empty($value));
+        $paths = explode('/', $path);
+        $baseURL = array_filter(explode('/', $this->baseURL), fn ($value) => !empty($value));
 
-
-        if (count($baseURL) !== 0) {
+        if (0 !== count($baseURL)) {
             foreach ($paths as $key => $value) {
-                $paramPos = strpos($value, ":");
+                $paramPos = strpos($value, ':');
 
-                if ($paramPos !== false) {
+                if (false !== $paramPos) {
                     $params[] = new Query($value, $baseURL[$key] ?? '');
                 }
             }
@@ -83,10 +74,11 @@ class Router
 
     /**
      * Converts a route string with :placeholders to a complete regular expression.
-     * * Example: '/day/:id' becomes '/^\/day\/([^\/]+)$/'
+     * * Example: '/day/:id' becomes '/^\/day\/([^\/]+)$/'.
      * *
-     * * @param string $route The friendly route string.
-     * * @return string The completed regular expression.
+     * * @param string $route The friendly route string
+     *
+     * * @return string The completed regular expression
      */
     private function convertRouteToRegex(string $route): string
     {
@@ -97,20 +89,18 @@ class Router
 
         // 2. Add start and end characters (^ and $) to ensure that the entire URL matches.
         // We use a character other than / as a delimiter (here #) to avoid escaping all the slashes.
-        return '#^' . $pattern . '$#';
+        return '#^'.$pattern.'$#';
     }
 }
 
 /**
- * Prints variabels readable
- * @param $dump
- * @return void
+ * Prints variabels readable.
  */
 #[NoReturn]
 function dd($dump): void
 {
-    echo "<pre>";
+    echo '<pre>';
     var_dump($dump);
-    echo "</pre>";
-    die();
+    echo '</pre>';
+    exit;
 }

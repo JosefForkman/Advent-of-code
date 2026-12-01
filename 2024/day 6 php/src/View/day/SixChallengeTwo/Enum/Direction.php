@@ -1,6 +1,7 @@
 <?php
 
 declare(strict_types=1);
+
 namespace Adventofcode\Day6\View\day\SixChallengeTwo\Enum;
 
 enum Direction: int
