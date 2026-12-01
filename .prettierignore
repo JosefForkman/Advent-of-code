@@ -1,0 +1,9 @@
+**/node_modules/
+**/vendor/
+**/data/
+**/input*.json
+**/example*.json
+**/output*.json
+**/package-lock.json
+**/pnpm-lock.yaml
+**/composer.lock
