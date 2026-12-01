@@ -12,20 +12,19 @@ class Game
 
     public function __construct(
         public array $grid,
-    )
-    {
+    ) {
         $this->player = new Player(0, 0, Direction::UP);
         $this->makeNewGrid();
     }
 
     private function makeNewGrid(): void
     {
-        for ($y = 0; $y < count($this->grid); $y++) {
-            for ($x = 0; $x < count($this->grid[$y]); $x++) {
-                if ($this->grid[$y][$x] === '#') {
+        for ($y = 0; $y < count($this->grid); ++$y) {
+            for ($x = 0; $x < count($this->grid[$y]); ++$x) {
+                if ('#' === $this->grid[$y][$x]) {
                     // Initialize obstacle grid cell
                     $this->grid[$y][$x] = new Grid($x, $y, true);
-                } elseif ($this->grid[$y][$x] === '^') {
+                } elseif ('^' === $this->grid[$y][$x]) {
                     // Initialize player at the first position with a direction
                     $this->player = new Player($x, $y, Direction::UP);
                     $this->grid[$y][$x] = new Grid($x, $y, visaed: true);
@@ -54,7 +53,7 @@ class Game
             $x = $this->player->x;
 
             if ($this->playerOutOfBounds($x, $y)) {
-                print_r("Player is out of bounds at (x: $x, y: $y). Game Over!\n");
+                print_r("Player is out of bounds at (x: {$x}, y: {$y}). Game Over!\n");
                 break;
             }
 
@@ -75,7 +74,7 @@ class Game
             if ($currentGrid) {
                 $currentGrid->visaed = true; // Mark the current grid as visited
             } else {
-                print_r("Current grid is null at ($x, $y). Game Over!\n");
+                print_r("Current grid is null at ({$x}, {$y}). Game Over!\n");
                 break;
             }
         }
@@ -94,10 +93,9 @@ class Game
                     echo "<div class='col'></div>";
                 }
             }
-            echo "</div>";
+            echo '</div>';
         }
     }
-
 
     private function playerOutOfBounds(int $x, int $y): bool
     {
@@ -106,13 +104,11 @@ class Game
 
     /**
      * Check if the next position the player is trying to move to is valid (not an obstacle and within bounds).
-     * @return bool
      */
     private function nextPlayerCanMove(): bool
     {
         $nextX = $this->player->x;
         $nextY = $this->player->y;
-
 
         switch ($this->player->direction) {
             case Direction::UP:
@@ -128,7 +124,6 @@ class Game
                 $nextX++;
                 break;
         }
-
 
         // Check if the next position is out of bounds
         if ($nextX < 0 || $nextX >= count($this->grid[0]) || $nextY < 0 || $nextY >= count($this->grid)) {
