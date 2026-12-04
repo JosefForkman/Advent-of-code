@@ -1,0 +1,17 @@
+{
+    "name": "josef/2026",
+    "type": "project",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "Josef\\2026\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Josef Forkman",
+            "email": "44498331+JosefForkman@users.noreply.github.com"
+        }
+    ],
+    "require": {}
+}
