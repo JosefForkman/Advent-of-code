@@ -11,11 +11,11 @@ $startingPosition = 50;
 $password = 0;
 
 
-if (!file_exists($exampleFilePath)) {
-    die("File not found: $exampleFilePath");
+if (!file_exists($inputFilePath)) {
+    die("File not found: $inputFilePath");
 }
 
-foreach (file($exampleFilePath) as $line) {
+foreach (file($inputFilePath) as $line) {
     $lines[] = trim($line);
 }
 
@@ -37,32 +37,36 @@ $lines = array_map(function ($line) {
     return (int)$number[0];
 }, $lines);
 
-array_reduce($lines, function ($carry, $item) use (&$password) {
-   $total = abs($carry + $item);
-   $carry += $item % 100;
+array_reduce($lines, function ($carry, $line) use (&$password) {
+    echo "carry: $carry" . "<br>";
 
-   echo $total;
+    for ($i = 0; $i < $carry; $i += 100) {
+        $password += 1;
+    }
+    for ($i = $carry; $i >= 0; $i -= 100) {
+        $password += 1;
+    }
 
-   while ($total > 99) {
-       $total -= 99;
-       $password++;
-   }
-
-   if ($carry < 0) {
-       $carry = $carry + 100;
-   } elseif ($carry >= 100) {
-       $carry = $carry - 100;
-   }
-
-   echo "<br>" . "The dial is rotated $item to point at $carry" . "<br>";
-
-   if ($carry == 0) {
-       $password += 1;
-   }
-
-
-   return $carry;
+    return $carry += $line % 100;
 }, $startingPosition);
+
+//foreach ($lines as $move) {
+//    $startingPosition += $move % 100;
+//
+//    // Normalize the starting position to be within 0-99
+//    while ($startingPosition < 0 || $startingPosition >= 100) {
+//        $startingPosition = ($startingPosition + 100) % 100;
+//    }
+//
+//
+//
+////    echo "The dial is rotated $move to point at $startingPosition" . "<br>";
+//
+//    // Check if the starting position is 0
+//    if ($startingPosition == 0) {
+//        $password += 1;
+//    }
+//}
 
 
 echo "<pre>";
